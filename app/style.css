@@ -1,0 +1,494 @@
+/* DealRadar — original dark "radar" theme. No external fonts, images or
+   imports: everything renders from this one file plus inline SVG icons. */
+
+:root {
+  --bg: #0b1020;
+  --bg-soft: #121a33;
+  --card: #161f3d;
+  --card-edge: #26315c;
+  --ink: #eef1ff;
+  --ink-dim: #a7b0d8;
+  --accent: #ffb020;
+  --accent-ink: #241a00;
+  --good: #2ee6a8;
+  --mid: #ffd166;
+  --weak: #ff8a7a;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, #1d2a5e 0%, transparent 60%),
+    radial-gradient(800px 420px at -10% 0%, #2a1a4d 0%, transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family:
+    system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 18px 48px;
+}
+
+/* ---------------------------------------------------------- header */
+header.site {
+  padding: 30px 0 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand .mark {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+}
+
+.brand .mark circle,
+.brand .mark path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+.brand .mark .dot {
+  fill: var(--good);
+  stroke: none;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 42px);
+  letter-spacing: -0.02em;
+}
+
+.brand h1 .radar-word {
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: var(--ink-dim);
+  font-size: clamp(14px, 2.4vw, 17px);
+}
+
+.stats {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  color: var(--ink-dim);
+  font-size: 14.5px;
+}
+
+.stats strong {
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------- controls */
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+  gap: 10px;
+  margin: 18px 0 6px;
+  align-items: end;
+}
+
+.controls label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 5px;
+}
+
+.controls input,
+.controls select {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--card-edge);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.controls input:focus,
+.controls select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.result-count {
+  color: var(--ink-dim);
+  font-size: 14px;
+  margin: 10px 2px 14px;
+}
+
+/* ---------------------------------------------------------- cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card), #121a33);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.cat-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--ink-dim);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cat-icon.big svg {
+  width: 44px;
+  height: 44px;
+  stroke: var(--accent);
+}
+
+.badge {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.badge.big {
+  font-size: 20px;
+  padding: 5px 14px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.3;
+}
+
+.meta {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 13.5px;
+}
+
+.prices {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prices .sale {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--good);
+}
+
+.prices.big .sale {
+  font-size: 32px;
+}
+
+.prices .usual {
+  color: var(--ink-dim);
+  text-decoration: line-through;
+  font-size: 15px;
+}
+
+.prices .save {
+  color: var(--mid);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.chip {
+  align-self: flex-start;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--card-edge);
+  color: var(--ink);
+  background: #0e1730;
+}
+
+.chip-new-low,
+.chip-first,
+.chip-rare {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.chip-strong,
+.chip-doorbuster {
+  border-color: var(--mid);
+  color: var(--mid);
+}
+
+.chip-routine,
+.chip-no-history {
+  color: var(--ink-dim);
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-dim);
+}
+
+.score-track {
+  flex: 1;
+  height: 7px;
+  background: #0a0f22;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.score-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--mid), var(--good));
+  border-radius: 999px;
+}
+
+.score-num {
+  font-weight: 800;
+  color: var(--ink);
+  min-width: 2ch;
+  text-align: right;
+}
+
+.checked {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.btn {
+  appearance: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  border: 1px solid transparent;
+}
+
+.btn-store {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-store:hover {
+  filter: brightness(1.07);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--card-edge);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 42px 16px;
+  border: 1px dashed var(--card-edge);
+  border-radius: var(--radius);
+  color: var(--ink-dim);
+}
+
+.empty h3 {
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+/* ---------------------------------------------------------- dialog */
+dialog {
+  border: 1px solid var(--card-edge);
+  border-radius: 18px;
+  background: #141d3a;
+  color: var(--ink);
+  max-width: 620px;
+  width: calc(100% - 32px);
+  padding: 22px;
+}
+
+dialog::backdrop {
+  background: rgba(3, 6, 18, 0.72);
+}
+
+.dialog-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.dialog-head h2 {
+  margin: 0 0 2px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.dialog-head .badge {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.verdict {
+  background: #0e1730;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+
+.verdict h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.verdict p {
+  margin: 8px 0 0;
+}
+
+.score-note {
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--ink-dim);
+}
+
+.code-row code {
+  background: #0a0f22;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* ---------------------------------------------------------- footer */
+footer.site {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--card-edge);
+  color: var(--ink-dim);
+  font-size: 13.5px;
+}
+
+footer.site h2 {
+  color: var(--ink);
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+footer.site p {
+  margin: 6px 0;
+  max-width: 78ch;
+}
+
+/* ---------------------------------------------------------- responsive */
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls .search-cell {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .brand .mark {
+    width: 44px;
+    height: 44px;
+  }
+  .prices .sale {
+    font-size: 22px;
+  }
+  .card-actions .btn {
+    flex: 1;
+    text-align: center;
+  }
+}

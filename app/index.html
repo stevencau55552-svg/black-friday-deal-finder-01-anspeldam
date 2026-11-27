@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DealRadar — Black Friday 2026 Deal Finder</title>
+    <meta
+      name="description"
+      content="30 real Black Friday 2026 deals checked on 27 Nov 2026, each with sale price, usual price, an honest is-it-really-a-deal signal, and a link to the store."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 54 54" aria-hidden="true">
+            <circle cx="27" cy="27" r="24" />
+            <circle cx="27" cy="27" r="15" />
+            <circle cx="27" cy="27" r="6" />
+            <path d="M27 27 L44 12" />
+            <circle class="dot" cx="38" cy="18" r="3.2" />
+            <circle class="dot" cx="18" cy="36" r="2.6" />
+          </svg>
+          <div>
+            <h1>Deal<span class="radar-word">Radar</span></h1>
+            <p class="tagline">
+              Black Friday 2026 deals, checked by hand — with an honest verdict
+              on whether each one is really a deal.
+            </p>
+          </div>
+        </div>
+        <p class="stats" id="stats-line">Loading deals…</p>
+      </header>
+
+      <section class="controls" aria-label="Search and filters">
+        <div class="search-cell">
+          <label for="search">Search deals</label>
+          <input
+            id="search"
+            type="search"
+            placeholder="Try “headphones”, “Nike”, “vacuum”…"
+            autocomplete="off"
+          />
+        </div>
+        <div>
+          <label for="filter-category">Category</label>
+          <select id="filter-category"></select>
+        </div>
+        <div>
+          <label for="filter-store">Store</label>
+          <select id="filter-store"></select>
+        </div>
+        <div>
+          <label for="filter-min">Min. discount</label>
+          <select id="filter-min">
+            <option value="0">Any discount</option>
+            <option value="20">20% or more</option>
+            <option value="30">30% or more</option>
+            <option value="40">40% or more</option>
+            <option value="50">50% or more</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="score">Best deal score</option>
+            <option value="discount">Biggest discount %</option>
+            <option value="price">Lowest price</option>
+            <option value="savings">Biggest $ savings</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div>
+          <label aria-hidden="true">&nbsp;</label>
+          <button class="btn btn-ghost" id="reset" type="button">
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+
+      <main class="grid" id="grid"></main>
+
+      <footer class="site">
+        <h2>How to read this page</h2>
+        <p>
+          Every price was checked on <strong>27 Nov 2026 (WIB)</strong> and
+          each deal names the page or roundup it was read from — tap
+          “Why this deal?” for the evidence. Discount percentages are computed
+          from the sale and usual prices shown, never typed in by hand.
+        </p>
+        <p>
+          The <strong>deal score</strong> (0–100) starts from the discount
+          percentage, then adds points when a source with price history calls
+          the price a new low, a first discount or a rare cut — and subtracts
+          points when the same “sale” price returns at every event. Deals with
+          no price history say so plainly and are judged on the store discount
+          alone.
+        </p>
+        <p>
+          Prices move fast during Black Friday. The store page behind each
+          “View at …” button is the final word — if it disagrees with the
+          number here, believe the store.
+        </p>
+      </footer>
+    </div>
+
+    <dialog id="deal-dialog" aria-label="Deal details">
+      <div id="dialog-body"></div>
+    </dialog>
+
+    <script src="data.js"></script>
+    <script src="format.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
