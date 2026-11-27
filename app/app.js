@@ -45,11 +45,19 @@
   minSelect.value = String(state.min);
   sortSelect.value = state.sort;
 
+  // Every sorter ends in a deterministic tie-break chain (deal score, then
+  // savings, then name) so equal deals never shuffle between renders and
+  // "Biggest discount %" puts the better-scored deal first on a tie.
+  const byScoreThenSavings = (a, b) =>
+    dealScore(b) - dealScore(a) ||
+    savings(b) - savings(a) ||
+    a.name.localeCompare(b.name);
+
   const SORTERS = {
-    score: (a, b) => dealScore(b) - dealScore(a),
-    discount: (a, b) => discountPct(b) - discountPct(a),
-    price: (a, b) => a.sale - b.sale,
-    savings: (a, b) => savings(b) - savings(a),
+    score: byScoreThenSavings,
+    discount: (a, b) => discountPct(b) - discountPct(a) || byScoreThenSavings(a, b),
+    price: (a, b) => a.sale - b.sale || byScoreThenSavings(a, b),
+    savings: (a, b) => savings(b) - savings(a) || byScoreThenSavings(a, b),
     name: (a, b) => a.name.localeCompare(b.name),
   };
 
@@ -152,7 +160,13 @@
   };
 
   // ---- detail dialog -----------------------------------------------------
-  const openDetail = (deal) => {
+  // Remember which control opened the dialog so focus can return to it when
+  // the dialog closes (keyboard and screen-reader users land back where
+  // they were instead of at the top of the page).
+  let lastOpener = null;
+
+  const openDetail = (deal, opener) => {
+    lastOpener = opener || document.activeElement;
     const pct = discountPct(deal);
     const s = dealScore(deal);
     dialogBody.innerHTML = `
@@ -187,12 +201,15 @@
         Prices can change; the store page is the final word.</p>
       <div class="card-actions">
         <a class="btn btn-store" href="${deal.url}" target="_blank" rel="noopener noreferrer">View at ${esc(deal.store)}</a>
-        <button class="btn btn-ghost" id="dialog-close">Close</button>
+        <button class="btn btn-ghost" id="dialog-close" aria-label="Close deal details">Close</button>
       </div>`;
     dialog.showModal();
-    document
-      .getElementById("dialog-close")
-      .addEventListener("click", () => dialog.close());
+    const closeBtn = document.getElementById("dialog-close");
+    closeBtn.addEventListener("click", () => dialog.close());
+    // Move focus into the dialog so keyboard users start inside it; the
+    // native <dialog> already handles Escape, and the "close" listener
+    // below returns focus to the opener afterwards.
+    closeBtn.focus();
     const copyBtn = document.getElementById("copy-code");
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
@@ -212,7 +229,7 @@
     if (e.target.closest("a")) return; // store links just work
     const id = btn?.dataset.detail || cardEl?.dataset.id;
     const deal = DEALS.find((d) => d.id === id);
-    if (deal) openDetail(deal);
+    if (deal) openDetail(deal, btn || cardEl);
   });
   grid.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
@@ -220,10 +237,14 @@
     if (!cardEl) return;
     e.preventDefault();
     const deal = DEALS.find((d) => d.id === cardEl.dataset.id);
-    if (deal) openDetail(deal);
+    if (deal) openDetail(deal, cardEl);
   });
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+    lastOpener = null;
   });
 
   // ---- controls ----------------------------------------------------------
